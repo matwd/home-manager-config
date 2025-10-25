@@ -15,18 +15,51 @@
   # release notes.
   home.stateVersion = "24.11"; # Please read the comment before changing.
 
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
-  home.packages = [
-    # # Adds the 'hello' command to your environment. It prints a friendly
-    # # "Hello, world!" when run.
-    # pkgs.hello
+  nixpkgs.config = {
+    allowUnfreePredicate = (pkg: true);
+    allowUnfree = true;
+  };
 
-    # # It is sometimes useful to fine-tune packages, for example, by applying
-    # # overrides. You can do that directly here, just don't forget the
-    # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
-    # # fonts?
-    # (pkgs.nerdfonts.override { fonts = [ "FantasqueSansMono" ]; })
+  xdg = {
+    enable = true;
+    userDirs = {
+      enable = true;
+      createDirectories = true;
+      desktop = "$HOME/desktop";
+      download = "$HOME/downloads";
+
+      documents = "$HOME/media/documents";
+      templates = "$HOME/media/templates";
+      music = "$HOME/media/music";
+      videos = "$HOME/media/videos";
+      pictures = "$HOME/media/pictures";
+
+      publicShare = null;
+    };
+  };
+
+  # Packages in user environment
+  home.packages = with pkgs; [
+    # programming
+    android-studio
+    python3
+    gcc
+
+    # cybersecurity
+    metasploit
+    ghidra
+
+    # other
+    file
+    exiftool
+    vesktop
+    qutebrowser
+    libreoffice-qt6
+    vlc
+    exiftool
+    kdePackages.kate
+    kdePackages.kdeconnect-kde
+    kdePackages.yakuake
 
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
@@ -34,7 +67,47 @@
     # (pkgs.writeShellScriptBin "my-hello" ''
     #   echo "Hello, ${config.home.username}!"
     # '')
-  ];
+  ] ++ (with pkgs.nerd-fonts; [
+    bigblue-terminal
+    fira-code
+    fira-mono
+    inconsolata
+    iosevka
+    iosevka-term
+    jetbrains-mono
+    mononoki
+    roboto-mono
+    shure-tech-mono
+  ]);
+  home.shell.enableBashIntegration = true;
+
+  programs.git = {
+    enable = true;
+    settings.user = {
+      userName = "Mateusz Wojda";
+      userEmail = "wojdamateusz098@gmail.com";
+    };
+  };
+
+  programs.eza = {
+    enable = true;
+    enableBashIntegration = true;
+  };
+
+  programs.bash = {
+    enable = true;
+  };
+
+  home.shellAliases = {
+    ".."    = "cd ..";
+    "..."   = "cd ../..";
+    "...."  = "cd ../../..";
+    "....." = "cd ../../../..";
+    # TODO: replace with eza
+    "ll" = "ls -l";
+    "la" = "ls -lA";
+    "lh" = "ls -lAh";
+  };
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.

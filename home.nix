@@ -49,14 +49,17 @@
     metasploit
     ghidra
 
-    # other
-    file
+    # terminal tools
     exiftool
+    file
+    wl-clipboard
+    fzf
+
+    # desktop apps
     vesktop
     qutebrowser
     libreoffice-qt6
     vlc
-    exiftool
     kdePackages.kate
     kdePackages.kdeconnect-kde
     kdePackages.yakuake
@@ -96,17 +99,28 @@
 
   programs.bash = {
     enable = true;
+    bashrcExtra = ''
+      shopt -s autocd
+    '';
+  };
+
+  programs.readline = {
+    extraConfig = ''
+      set completion-ignore-case On
+    '';
   };
 
   home.shellAliases = {
-    ".."    = "cd ..";
-    "..."   = "cd ../..";
-    "...."  = "cd ../../..";
-    "....." = "cd ../../../..";
-    # TODO: replace with eza
-    "ll" = "ls -l";
-    "la" = "ls -lA";
-    "lh" = "ls -lAh";
+    ".."     = "cd ..";
+    "..."    = "cd ../..";
+    "...."   = "cd ../../..";
+    "....."  = "cd ../../../..";
+    "......" = "cd ../../../../..";
+    "l"   = "eza -l --icons=auto --no-permissions                       --no-time --no-user  --no-filesize";
+    "ll"  = "eza -l --icons=auto --no-permissions -o --git --git-repos  --no-time            --no-filesize";
+    "la"  = "eza -l --icons=auto --no-permissions -o --git --git-repos  --no-time            --no-filesize -A";
+    "lll" = "eza -l --icons=auto --no-permissions -o --git --git-repos  --time-style=long-iso -a";
+    "tree" = "eza -T";
   };
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage

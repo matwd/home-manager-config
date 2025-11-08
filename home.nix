@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, pwndbg-standalone, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -48,21 +48,24 @@
     # cybersecurity
     metasploit
     ghidra
+    pwndbg-standalone
 
     # terminal tools
+    bat
     exiftool
     file
-    wl-clipboard
     fzf
+    wl-clipboard
 
     # desktop apps
     vesktop
-    qutebrowser
     libreoffice-qt6
     vlc
     kdePackages.kate
-    kdePackages.kdeconnect-kde
     kdePackages.yakuake
+
+    # other
+    syncthing
 
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
@@ -90,6 +93,11 @@
       userName = "Mateusz Wojda";
       userEmail = "wojdamateusz098@gmail.com";
     };
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
   };
 
   programs.eza = {
@@ -123,6 +131,8 @@
     "tree" = "eza -T";
   };
 
+  services.kdeconnect.enable = true;
+
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
   home.file = {
@@ -138,22 +148,6 @@
     # '';
   };
 
-  # Home Manager can also manage your environment variables through
-  # 'home.sessionVariables'. These will be explicitly sourced when using a
-  # shell provided by Home Manager. If you don't want to manage your shell
-  # through Home Manager then you have to manually source 'hm-session-vars.sh'
-  # located at either
-  #
-  #  ~/.nix-profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  ~/.local/state/nix/profiles/profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  /etc/profiles/per-user/mateusz/etc/profile.d/hm-session-vars.sh
-  #
   home.sessionVariables = {
     # EDITOR = "emacs";
   };

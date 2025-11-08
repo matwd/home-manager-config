@@ -8,13 +8,18 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pwndbgpkg = {
+      url = "github:pwndbg/pwndbg";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }:
+    { nixpkgs, home-manager, pwndbgpkg, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      pwndbg-standalone = pwndbgpkg.packages.${system}.default;
     in
     {
       homeConfigurations."mateusz" = home-manager.lib.homeManagerConfiguration {
@@ -25,6 +30,7 @@
         modules = [ ./home.nix ];
 
         # Optionally use extraSpecialArgs
+        extraSpecialArgs = { inherit pwndbg-standalone; };
         # to pass through arguments to home.nix
       };
     };
